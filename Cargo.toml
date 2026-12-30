@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "libsshc"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Pure-Rust SSHv2 client, SFTP resumable transfers, PTY shell, known_hosts, ssh_config, ProxyJump, and port-forwarding engine"
-homepage = "https://github.com/honsunrise/libsshc"
 repository = "https://github.com/honsunrise/libsshc"
 keywords = ["ssh", "sftp", "socks5", "pty", "russh"]
 categories = ["network-programming", "authentication"]
@@ -31,7 +30,7 @@ nsh = ["dep:nsh-core"]
 [dependencies]
 base64 = "0.22"
 hmac = "0.12"
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 russh = { version = "0.55", default-features = false, features = [
   "flate2",
   "ring",
