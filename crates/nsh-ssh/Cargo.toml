@@ -1,0 +1,57 @@
+[package]
+name = "nsh-ssh"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Pure-Rust SSHv2, SFTP, interactive PTY, and port-forwarding module for Native Shell (backed by libsshc)"
+homepage = "https://github.com/honsunrise/libsshc"
+repository = "https://github.com/honsunrise/libsshc"
+keywords = ["nsh", "nshm", "ssh", "sftp", "socks5"]
+categories = ["network-programming", "authentication"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/ssh-console/*.ts",
+  "/examples/ssh-console/*.tsx",
+  "/examples/ssh-console/*.json",
+  "/Cargo.toml",
+  "/LICENSE-APACHE",
+  "/nsh.json",
+]
+
+[features]
+default = ["nsh"]
+nsh = ["dep:nsh-core", "libsshc/nsh"]
+
+[dependencies]
+base64 = "0.22"
+libsshc = { version = "=0.1.0", path = "../..", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+russh = { version = "0.55", default-features = false, features = [
+  "flate2",
+  "ring",
+  "rsa",
+] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = [
+  "io-util",
+  "macros",
+  "net",
+  "rt-multi-thread",
+  "time",
+] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

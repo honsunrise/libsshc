@@ -1,0 +1,61 @@
+[workspace]
+members = [".", "crates/nsh-ssh"]
+resolver = "3"
+
+[package]
+name = "libsshc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Pure-Rust SSHv2 client, SFTP resumable transfers, PTY shell, known_hosts, ssh_config, ProxyJump, and port-forwarding engine"
+homepage = "https://github.com/honsunrise/libsshc"
+repository = "https://github.com/honsunrise/libsshc"
+keywords = ["ssh", "sftp", "socks5", "pty", "russh"]
+categories = ["network-programming", "authentication"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = []
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+base64 = "0.22"
+hmac = "0.12"
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+russh = { version = "0.55", default-features = false, features = [
+  "flate2",
+  "ring",
+  "rsa",
+] }
+russh-sftp = "4.0"
+serde = { version = "1", features = ["derive"] }
+sha1 = "0.10"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = [
+  "fs",
+  "io-util",
+  "net",
+  "rt-multi-thread",
+  "sync",
+  "time",
+] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

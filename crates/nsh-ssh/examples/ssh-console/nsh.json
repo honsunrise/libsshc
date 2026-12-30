@@ -1,0 +1,15 @@
+{
+  "name": "nsh-ssh-console-example",
+  "id": "dev.nsh.ssh.example.console",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "application": true
+  },
+  "dependencies": {
+    "nsh-ssh": {
+      "path": "../.."
+    }
+  }
+}
